@@ -1,0 +1,12 @@
+name: Free Price Monitor Test
+
+on:
+  workflow_dispatch: # Adds a manual "Run workflow" button
+
+jobs:
+  check-price:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch live price data
+        run: |
+          curl -s "https://coingecko.com"
