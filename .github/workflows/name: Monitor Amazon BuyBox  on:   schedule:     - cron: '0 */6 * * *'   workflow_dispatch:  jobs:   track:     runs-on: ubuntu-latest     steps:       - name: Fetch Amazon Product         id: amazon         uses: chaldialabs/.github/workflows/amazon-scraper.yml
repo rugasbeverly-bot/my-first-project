@@ -1,0 +1,24 @@
+name: Monitor Amazon BuyBox
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch Amazon Product
+        id: amazon
+        uses: chaldialabs/amazon-scraper-action@v1
+        with:
+          asin: 'B0BSHF7WHW'
+          domain: 'com'
+          api_key: ${{ secrets.CHALDIA_API_KEY }}
+
+      - name: Inspect Extracted Data
+        run: |
+          echo "Product: ${{ steps.amazon.outputs.title }}"
+          echo "Current Price: ${{ steps.amazon.outputs.price }} ${{ steps.amazon.outputs.currency }}"
+          echo "In Stock: ${{ steps.amazon.outputs.in_stock }}"
